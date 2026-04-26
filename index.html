@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antabe System - IDEA Sec. 300.8</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <button class="nav-btn active" onclick="showScreen('home')"> Home</button>
+        <button class="nav-btn" onclick="showScreen('akit')"> Akit</button>
+        <button class="nav-btn" onclick="showScreen('aligi')"> Aligi</button>
+        <button class="nav-btn" onclick="showScreen('aldo')"> Aldo-Aldo</button>
+        <button class="nav-btn" onclick="showScreen('abanti')"> Abanti</button>
+    </nav>
+
+    <!-- Home Screen -->
+    <main id="app">
+        <div id="home" class="screen active">
+            <div class="card">
+                <h1> Antabe System</h1>
+                <p><strong>IDEA Sec. 300.8 Compliant</strong></p>
+                <p class="law-ref">Structured support for educators working with children who may need special education</p>
+                <div class="quick-actions">
+                    <button class="btn" onclick="showScreen('akit')">Start Observation (Akit)</button>
+                    <button class="btn btn-success" onclick="showScreen('aldo')">Get Real-time Help</button>
+                </div>
+                <div id="recent-students"></div>
+            </div>
+        </div>
+
+        <!-- Akit — Understanding the Student -->
+        <div id="akit" class="screen">
+            <div class="card">
+                <h1> Akit — Understanding the Student</h1>
+                <div class="input-group">
+                    <label>Quick Observation Presets:</label>
+                    <select id="obs-preset" onchange="applyPreset()">
+                        <option value="custom">📝 Custom Observation</option>
+                        <option value="distraction">😴 Frequent Distraction</option>
+                        <option value="participation">🤐 Low Participation</option>
+                        <option value="sensory">👂 Sensory Sensitivity</option>
+                        <option value="focus">⚡ Attention Challenges</option>
+                        <option value="behavior">😠 Behavioral Concerns</option>
+                        <option value="communication">🗣️ Communication Difficulty</option>
+                    </select>
+                </div>
+                <textarea id="obs-text" placeholder="Describe what you've observed about the student... (behavior, focus, participation, responses)"></textarea>
+                <button class="btn" onclick="generateProfile()"> Generate Student Profile</button>
+                <div id="profile-output" class="output-card"></div>
+            </div>
+        </div>
+
+        <!-- Aligi — Planning the Approach -->
+        <div id="aligi" class="screen">
+            <div class="card">
+                <h1> Aligi — Planning the Approach</h1>
+                <p class="law-ref">Based on <strong>IDEA Sec. 300.8</strong> Child with a Disability Definitions</p>
+                <div id="plan-container">
+                    <p> Complete Akit observation first to generate a tailored plan</p>
+                </div>
+                <button class="btn" onclick="savePlan()"> Save Teaching Plan</button>
+            </div>
+        </div>
+
+        <!-- Aldo-Aldo — Real-time Support -->
+        <div id="aldo" class="screen">
+            <div class="card">
+                <h1> Aldo-Aldo — Real-time Support</h1>
+                <div class="input-group">
+                    <input type="text" id="challenge-input" placeholder="What's happening right now? (e.g., 'student is frustrated', 'not focusing')">
+                    <button class="btn btn-warning" onclick="getImmediateHelp()"> Get Suggestion Now</button>
+                </div>
+                <div class="quick-actions">
+                    <button class="btn btn-danger" onclick="quickSupport('distracted')">😴 Distracted</button>
+                    <button class="btn btn-danger" onclick="quickSupport('frustrated')">😣 Frustrated</button>
+                    <button class="btn btn-danger" onclick="quickSupport('behavior')">😠 Behavior</button>
+                    <button class="btn btn-success" onclick="quickSupport('working')"> Working Well</button>
+                </div>
+                <div id="aldo-output" class="output-card"></div>
+                <div class="feedback-buttons">
+                    <button class="btn btn-success btn-small" onclick="feedbackWorked()" id="worked-btn" style="display:none">✅ Worked!</button>
+                    <button class="btn btn-danger btn-small" onclick="feedbackNotWorked()" id="not-worked-btn" style="display:none">❌ Try Another</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Abanti — Tracking Progress -->
+        <div id="abanti" class="screen">
+            <div class="card">
+                <h1> Abanti — Tracking Progress</h1>
+                <div id="history-list"></div>
+                <div class="progress-summary" id="progress-summary"></div>
+                <button class="btn" onclick="generateReport()">📄 Generate Report</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
